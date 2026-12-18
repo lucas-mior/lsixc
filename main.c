@@ -259,7 +259,7 @@ int main(int argc, char **argv) {
             if (BEGINS_WITH((char *)mime_type, mime_type_len, "image/")) {
                 list = realloc2(list, list_len, list_len + 1, SIZEOF(*list));
                 list[list_len].path =
-                    malloc2(filename_len + strlen32(INDEX0) + 1);
+                    malloc2(filename_len + STRLIT_LEN(INDEX0) + 1);
                 memcpy64(list[list_len].path, filename, filename_len + 1);
                 list[list_len].len = filename_len;
                 list_len += 1;
@@ -292,7 +292,7 @@ int main(int argc, char **argv) {
             }
 
             list = realloc2(list, list_len, list_len + 1, SIZEOF(*list));
-            list[list_len].path = malloc2(path_len + strlen32(INDEX0) + 1);
+            list[list_len].path = malloc2(path_len + STRLIT_LEN(INDEX0) + 1);
             memcpy64(list[list_len].path, path, path_len + 1);
             list[list_len].len = path_len;
             list_len += 1;
@@ -372,11 +372,11 @@ int main(int argc, char **argv) {
             int32 path_len = list[j].len;
 
             if (ENDS_WITH(path, path_len, ".gif")) {
-                memcpy64(path + path_len, INDEX0, strlen32(INDEX0) + 1);
+                memcpy64(path + path_len, INDEX0, STRLIT_LEN(INDEX0) + 1);
             }
 
             if (ENDS_WITH(path, path_len, ".webp")) {
-                memcpy64(path + path_len, INDEX0, strlen32(INDEX0) + 1);
+                memcpy64(path + path_len, INDEX0, STRLIT_LEN(INDEX0) + 1);
             }
 
             montage_argv[montage_argc++] = "-label";
