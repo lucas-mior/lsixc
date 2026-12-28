@@ -1,0 +1,6 @@
+main.c:357:15: STYLE-STATUS-SCOPE: montage_status is a child-process wait
+status used only inside the batching loop and initialized on each iteration.
+main.c:358:15: STYLE-STATUS-SCOPE: sixel_status is a child-process wait
+status used only inside the batching loop and initialized on each iteration.
+Both declarations follow cbase/c-guidelines.md, which says to declare variables
+used only inside a while/for loop inside that loop's block.

@@ -120,6 +120,8 @@ int main(int argc, char **argv) {
 
     char **montage_argv;
     int32 montage_argc = 0;
+    int32 montage_status;
+    int32 sixel_status;
     char tile_arg[64];
     char geometry_arg[128];
 
@@ -354,13 +356,13 @@ int main(int argc, char **argv) {
         int32 pipes[2];
         pid_t montage_pid;
         pid_t sixel_pid;
-        int32 montage_status = 0;
-        int32 sixel_status = 0;
         struct timespec t0_montage;
         struct timespec t0_sixel;
         struct timespec t1_montage;
         struct timespec t1_sixel;
 
+        montage_status = 0;
+        sixel_status = 0;
         montage_argc = base_argc;
 
         if (goal < 0) {
