@@ -31,6 +31,7 @@ read_term_response(char *sequence, char end_character, char *output_buffer) {
     fd_set read_fds;
     int32 index = 0;
     int32 sequence_len = strlen32(sequence);
+
     write64(STDERR_FILENO, sequence, sequence_len);
 
     while (1) {
